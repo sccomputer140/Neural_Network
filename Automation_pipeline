@@ -1,0 +1,906 @@
+import torch
+print (torch.__version__)
+
+if torch.cuda.is_available():
+    print ("GPU is available")
+else:
+    print ("GPU is not available")
+
+a=torch.empty(2,3)
+
+type(a)
+
+torch.zeros(2,3)
+
+
+torch.ones(3,3)
+torch.rand(2,2)
+
+torch.manual_seed(42)
+torch.rand(2,2)
+
+torch.tensor([[1,2,3],[4,5,6]])
+
+torch.arange(0,11,2)
+
+print('using linspace the output is \n' , torch.linspace(1,51,15))
+
+print ('using eye \n', torch.eye(5))
+
+torch.full((3,3),5)
+
+a.shape
+
+torch.empty_like(a)
+
+a.dtype
+
+torch.tensor([1,2,3], dtype=torch.int64)
+
+a.to(torch.float64)
+
+a+2
+a-2
+
+(a*100)/3
+
+import numpy as np
+a=(10%2.19)
+print(np.int64(a))
+
+d=torch.tensor([1.9,2.3,3.7,4.4])
+torch.round(d)
+
+torch.ceil(d)
+
+torch.floor(d)
+
+torch.clamp(d , min=2, max=10)
+
+e=torch.randint(size=(2,3),low=0, high=10)
+e
+
+torch.sum(e)
+
+torch.sum(e, axis=1)
+
+torch.sum(e, axis=0)
+
+torch.prod(e)
+
+torch.min(e)
+
+torch.max(e)
+
+The `torch.var(e)` operation failed with a `RuntimeError` because the tensor `e` has an integer data type (`torch.int64`), while `torch.var` (and `torch.std`) only supports floating-point or complex data types. To fix this, we need to convert the tensor `e` to a floating-point type before calculating its variance.
+
+e_float = e.to(torch.float32)
+variance = torch.var(e_float)
+print('Variance of e (after converting to float):', variance)
+
+torch.argmax(e)
+#show the index value of max value
+
+torch.argmin(e)
+#show the index value of min value
+
+f=torch.randint(size=(3,3), low=0, high=10)
+g=torch.randint(size=(3,3),low=0,high=10)
+
+print(f)
+
+print(g)
+
+torch.matmul(f,g)
+
+import numpy as np
+f_flat = f.flatten()
+g_flat = g.flatten()
+print(f_flat)
+print(g_flat)
+torch.dot(f_flat, g_flat)
+
+f_float=f_flat.to(torch.float64
+                  )
+print(f_float)
+
+
+torch.transpose(f_flat,0,1)
+
+#determinant
+torch.det(f_float)
+
+def dy_dx(x):
+  return 2*x
+
+
+dy_dx(4)
+
+import math
+def dz_x(x):
+  return 2 * x * math.cos(x**2)
+
+
+dz_x(10)
+
+import torch
+x= torch.tensor(3.0, requires_grad=True)
+
+y=x**2
+
+
+x
+
+y
+
+y.backward
+# calulates gradient
+
+x.grad
+#show the gradients
+
+import math
+def dz_dx(x):
+  return 2* x *math.cos(x**2)
+
+dz_dx(3)
+
+x= torch.tensor(3.0, requires_grad=True)
+
+
+y=x**2
+
+z=torch.sin(y)
+
+print(x)
+print(y)
+print(z)
+
+z.backward()
+
+x.grad
+
+dz_dx(44)
+
+y.graph
+
+x=torch.tensor(3.0,requires_grad=True)
+
+
+y= x**2
+
+x
+
+y
+
+import math
+def dz_dx(x):
+  return 2* x *math.cos(x**2)
+
+x
+
+y
+
+x.grad
+
+dz_dx(99)
+
+x=torch.tensor(6.7) #input
+y=torch.tensor(0.0) # true label
+w=torch.tensor(1.0) # wight
+b=torch.tensor(0.0) # bias
+
+
+#loss function
+def binary_cross_entropy_loss(prediction, target):
+  epsilon = 1e-8
+  prediction = torch.clamp(prediction , epsilon , 1- epsilon)
+  return - (target * torch.log(prediction) + (1- target)*torch.log(1-prediction))
+
+# forward pass
+z= w* x + b # weihed sum
+y_pred= torch.sigmoid(z) # prediction
+loss= binary_cross_entropy_loss(y_pred,y)
+
+print (" the loss is\n", loss)
+
+# back propa
+#derivatives
+dloss_dy_pred=(y_pred-y)/(y_pred*(1-y_pred))
+dy_pred_dz=y_pred*(1-y_pred)
+dz_dw=x
+dz_db=1
+
+dloss_dw=dloss_dy_pred*dy_pred_dz*dz_dw
+dloss_db=dloss_dy_pred*dy_pred_dz*dz_db
+
+print(dloss_dw) #dl/dw
+print(dloss_db) #dl/db
+
+x=torch.tensor(6.7)
+y=torch.tensor(0.0)
+w=torch.tensor(1.0, requires_grad=True)
+b=torch.tensor(0.0, requires_grad=True)
+
+print("w is ", w)
+print("b is ", b)
+
+loss.backward
+
+print(w.grad)
+print(b.grad)
+
+x=torch.tensor([1.0,2.0,3.0], requires_grad=True) # multivariate function
+y=(x**2).mean()
+y.backward()
+x.grad
+
+
+
+#clearing grid
+x=torch.tensor([14.00],requires_grad=True)
+print(x)
+
+y = x**2
+print(y) #forward pass
+
+y.backward() #backpropagation
+
+x.grad
+
+x.grad.zero_()
+
+#disable gradient tracking.
+x=torch.tensor([2.0],requires_grad=True)
+y=x**2
+print( "y  is \n",y)
+
+y.backward()
+
+x.grad
+
+x.requires_grad_(False) #no gradient track
+
+y=x**2
+print(y)
+
+y.backward()
+
+z=x.detach()
+z
+
+y=x**2
+y
+
+y1= z**2
+y1
+
+y1.backward()
+
+
+
+# with statement
+with torch.no_grad():
+  y=x**2
+
+
+y
+
+y.backward()
+
+import numpy as np
+import pandas as pd
+import torch
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv('https://raw.githubusercontent.com/gscdit/Breast-Cancer-Detection/refs/heads/master/data.csv')
+df.head()
+
+df.drop(columns=["id","Unnamed: 32"], inplace=True)
+
+
+df.head()
+
+#train test split
+X_train, X_test, y_train, y_test= train_test_split(df.iloc[:,1:],df.iloc[:,0],test_size=0.2)
+
+# scaling
+scaler=StandardScaler()
+X_train=scaler.fit_transform(X_train)
+X_test=scaler.transform(X_test)
+
+X_train
+
+y_train
+
+#label encoder
+encoder=LabelEncoder()
+
+y_train=encoder.fit_transform(y_train)
+y_test=encoder.transform(y_test)
+
+y_train
+
+X_train_tensor=torch.from_numpy(X_train)
+X_test_tensor=torch.from_numpy(X_test)
+y_train_tensor=torch.from_numpy(y_train)
+y_test_tensor=torch.from_numpy(y_test)
+
+X_train_tensor
+
+### Old Incomplete Mysimplnn Class (Redundant)
+This cell previously contained an incomplete definition of the `Mysimplnn` class, which has been superseded by a more complete version later in the notebook.
+
+#params update
+learning_rate=0.1
+epochs=100 # Changed 'epoch' to 'epochs' and set to 100 for training
+
+#create model train pipelne
+model=Mysimplnn(X_train_tensor)
+model.weights
+
+model.bias
+
+
+
+import torch.nn as nn
+
+#forward pass
+class Mysimplnn(nn.Module):
+  def __init__(self,X):
+    super().__init__()
+    self.weights=torch.rand(X.shape[1],1, dtype=torch.float64, requires_grad=True)
+    self.bias=torch.zeros(1, dtype=torch.float64, requires_grad=True)
+
+  def forward(self,X):
+    z=torch.matmul(X,self.weights) + self.bias
+    y_pred = torch.sigmoid(z)
+    return y_pred
+
+  def loss_function(self, prediction, target):
+    epsilon = 1e-8
+    prediction = torch.clamp(prediction, epsilon, 1 - epsilon)
+    return - (target * torch.log(prediction) + (1 - target) * torch.log(1 - prediction)).mean()
+
+model= Mysimplnn(X_train_tensor)
+for epoch in range(epoch):
+  y_pred=model.forward(X_train_tensor)
+  print(y_pred)
+
+model = Mysimplnn(X_train_tensor)
+
+# Reshape y_train_tensor to be (N, 1) if it's currently (N,)
+y_train_tensor_reshaped = y_train_tensor.double().reshape(-1, 1) # Ensure double for consistency
+
+optimizer = torch.optim.SGD([model.weights, model.bias], lr=learning_rate)
+
+for epoch in range(epochs):
+  # Zero the gradients
+  optimizer.zero_grad()
+
+  y_pred = model.forward(X_train_tensor)
+  loss = model.loss_function(y_pred, y_train_tensor_reshaped)
+
+  # Backward pass
+  loss.backward()
+
+  # Update weights and bias
+  optimizer.step()
+
+  if (epoch + 1) % 10 == 0:
+    print(f'Epoch: {epoch+1}, Loss: {loss.item():.4f}')
+
+# The backward pass is now handled within the training loop in the previous cell.
+
+import numpy as np
+import pandas as pd
+import torch
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import LabelEncoder
+
+
+df = pd.read_csv('https://raw.githubusercontent.com/gscdit/Breast-Cancer-Detection/refs/heads/master/data.csv')
+df.head()
+
+df.drop(columns=['id','Unnamed: 32'],inplace=True)
+df.head()
+
+X_train, X_test, y_train, y_test, = train_test_split(df.iloc[:,1:],df.iloc[:,0],test_size=0.2)
+
+scaler=StandardScaler()
+X_train=scaler.fit_transform(X_train)
+X_test=scaler.transform(X_test)
+
+
+
+
+
+print("x_train is \n", X_train)
+print("y_train is \n", y_train)
+
+encoder=LabelEncoder()
+y_train=encoder.fit_transform(y_train)
+y_test=encoder.transform(y_test)
+
+
+
+X_train_tensor= torch.from_numpy(X_train)
+X_test_tensor=torch.from_numpy(X_test)
+y_train_tensor=torch.from_numpy(y_train)
+y_test_tensor= torch.tensor(y_test)
+
+
+
+X_train_tensor
+
+class MySimpleNN():
+
+  def __init__(self, X):
+    self.weights=torch.rand(X.shape[1],1, dtype=torch.float64, requires_grad=True)
+    self.bias=torch.zeros(1, dtype=torch.float64, requires_grad=True)
+
+  def forward(self, X):
+    z = torch.matmul(X, self.weights) + self.bias
+    y_pred = torch.sigmoid(z)
+    return y_pred
+
+  def loss_function(self, y_pred, y):
+    # Clamp predictions to avoid log(0)
+    epsilon = 1e-7
+    y_pred = torch.clamp(y_pred, epsilon, 1 - epsilon)
+
+    # Calculate loss
+    loss = -(y * torch.log(y_pred) + (1 - y) * torch.log(1 - y_pred)).mean()
+    return loss
+
+learning_rate = 0.1
+epochs = 1
+
+# create model
+model = MySimpleNN(X_train_tensor)
+
+# define loop
+for epoch in range(epochs):
+
+  # forward pass
+  y_pred = model.forward(X_train_tensor)
+
+  # loss calculate
+  loss = model.loss_function(y_pred, y_train_tensor)
+
+  # backward pass
+  loss.backward()
+
+  # parameters update
+  with torch.no_grad():
+    model.weights -= learning_rate * model.weights.grad
+    model.bias -= learning_rate * model.bias.grad
+
+  # zero gradients
+  model.weights.grad.zero_()
+  model.bias.grad.zero_()
+
+  # print loss in each epoch
+  print(f'Epoch: {epoch + 1}, Loss: {loss.item()}')
+
+
+#neural network
+import torch
+import torch.nn as nn
+class Model(nn.Module):
+  def __init__(self,num_features):
+    super().__init__()
+    self.linear= nn.Linear(num_features,1)
+    self.sigmoid=nn.Sigmoid()
+
+ import torch
+ import torch.nn as nn
+ class Model(nn.Module):
+
+
+  def __init__(self,num_features):
+
+    super().__init__()
+    self.linear=nn.Linear(num_features,1)
+    self.sigmoid=nn.Sigmoid()
+  def forward(self,features):
+    out=self.linear(features)
+    out=self.sigmoid(out)
+    return out
+
+features=torch.rand(10,5)
+model=Model(features.shape[1])
+print(model(features))
+
+
+
+model.linear.weight
+
+model.linear.bias
+
+!pip install torchinfo
+
+from torchinfo import summary
+summary(model, input_size=(10,5))
+
+
+class Model(nn.Module):
+  def __init__(self,num_features):
+    super().__init__()
+    self.network=nn.Sequential(
+        nn.Linear(num_features,3),
+        nn.ReLU(),
+        nn.Linear(3,1),
+        nn.Sigmoid()
+    )
+    def forward(self,features):
+      out=self.network(features)
+      return out
+
+
+model(features)
+
+print(model.linear.weight)
+print(model.linear.bias)
+
+#custom dataset
+from sklearn.datasets import make_classification
+import torch
+
+
+
+X,y  =  make_classification(
+    n_samples=10,
+    n_features=2,
+    n_informative=2,
+    n_redundant=0,
+    n_classes=2,
+    random_state=42
+)
+
+
+
+print(X)
+
+X.shape
+
+X=torch.tensor(X,dtype=torch.float32)
+y=torch.tensor(y,dtype=torch.float32)
+
+print(X)
+print(y)
+
+from torch.utils.data import Dataset, DataLoader
+
+class CustomDataset(Dataset):
+  def __init__(self, features, labels):
+    self.features = features
+    self.labels = labels
+
+  def __len__(self):
+    return self.features.shape[0]
+
+  def __getitem__(self, index):
+    return self.features[index], self.labels[index]
+
+dataset=CustomDataset(X,y)
+
+
+len(dataset)
+
+dataset[0]
+
+dataloader= DataLoader(dataset, batch_size=2, shuffle=True)
+
+
+for batch_features, batch_labels in dataloader:
+  print(batch_features)
+  print(batch_labels)
+  print("-"*50)
+
+
+
+
+#ann/multi layer pereptron
+import pandas as pd
+from sklearn.model_selection import train_test_split
+import torch
+from torch.utils.data import Dataset, DataLoader
+import torch.nn as nn
+import torch.optim as optim
+import matplotlib.pyplot as plt
+# Set random seeds for reproducibility
+torch.manual_seed(42)
+
+
+
+
+
+from google.colab import drive
+drive.mount('/content/drive')
+
+
+import pandas as pd
+
+# Load a CSV file from your Drive
+df = pd.read_csv('/content/drive/MyDrive/KOUSHIK_NRSC_PROJECT/fmnist_small.csv')
+print(df.head())
+
+
+import matplotlib.pyplot as plt
+fig, axes=plt.subplots(4,4, figsize=(10,10))
+fig.suptitle("First 16 images", fontsize=16)
+#plot the fisrt 16 images from the dataset
+for i , ax in enumerate (axes.flat):
+  img=df.iloc[i,1:].values.reshape(28,28)
+  ax.imshow(img, cmap='gray')
+  ax.axis('off')
+  ax.set_title(f"Label: {df.iloc[i,0]}")
+plt.tight_layout(rect=[0,0.1,0.96,1.0])
+plt.show()
+
+X=df.iloc[:,1:].values
+y=df.iloc[:,0].values
+
+X_train, X_test, y_train, y_test= train_test_split(X,y ,test_size=0.2, random_state=42)
+
+#
+
+X_train=X_train/255.0
+X_test=X_test/255.0
+
+class CustomDataset(Dataset):
+  def __init__(self,features,labels):
+    self.features=torch.tensor(features,dtype=torch.float32)
+    self.labels=torch.tensor(labels,dtype=torch.long)
+  def __len__(self):
+    return self.features.shape[0]
+  def __getitem__(self,index):
+    return self.features[index], self.labels[index]
+
+
+train_dataset= CustomDataset(X_train,y_train)
+len(train_dataset)
+
+train_dataset[0]
+
+test_dataset=CustomDataset(X_test,y_test)
+train_loader = DataLoader(train_dataset,batch_size=32,shuffle=True)
+test_loader = DataLoader(test_dataset,batch_size=32,shuffle=False)
+
+
+class MyNN(nn.Module):
+  def __init__(self,num_features):
+    super().__init__()
+    self.model=nn.Sequential(
+        nn.Linear(num_features,128),
+        nn.ReLU(),
+        nn.Linear(128,64),
+        nn.ReLU(),
+        nn.Linear(64,10)
+
+    )
+  def forward(self,x):
+    out=self.model(x)
+    return out
+
+
+
+
+epochs=100
+learning_rate=0.1
+model=MyNN(X_train.shape[1])
+criterion=nn.CrossEntropyLoss()
+optimizer=optim.SGD(model.parameters(),lr=learning_rate)
+
+
+len(train_loader)
+
+#loop
+for epoch in range(epochs):
+  total_epoch_loss=0 #create a variable for print loss
+  for batch_features,batch_labels in train_loader:
+    #forward pass
+    outputs=model(batch_features)
+    #loss funcction
+    loss=criterion(outputs,batch_labels)
+
+    #backpropagate
+    optimizer.zero_grad()
+    loss.backward()
+
+    #update gradient
+    optimizer.step()
+    total_epoch_loss=total_epoch_loss+loss.item()
+
+  total_epoch_loss=total_epoch_loss/len(train_loader)
+  print(f"Epoch {epoch+1}/{epochs}, Loss: {total_epoch_loss:.4f}")
+
+
+#eevaluation code
+model.eval()
+
+import os
+from google.colab import drive
+drive.mount('/content/drive')
+folder_path='/content/drive/MyDrive/KOUSHIK_NRSC_PROJECT/deep_learning_mnist'
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+import torch
+from torch.utils.data import Dataset, DataLoader
+import torch.nn as nn
+import torch.optim as optim
+import matplotlib.pyplot as plt
+
+#set random seed
+torch.manual_seed(42)
+
+#check gpu
+device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print(device)
+
+
+df=pd.read_csv('/content/drive/MyDrive/KOUSHIK_NRSC_PROJECT/deep_learning_mnist/fashion-mnist_train.csv')
+print(df.head())
+
+# Create a 4x4 grid of images
+fig, axes = plt.subplots(4, 4, figsize=(10, 10))
+fig.suptitle("First 16 Images", fontsize=16)
+
+# Plot the first 16 images from the dataset
+for i, ax in enumerate(axes.flat):
+    img = df.iloc[i, 1:].values.reshape(28, 28)  # Reshape to 28x28
+    ax.imshow(img)  # Display in grayscale
+    ax.axis('off')  # Remove axis for a cleaner look
+    ax.set_title(f"Label: {df.iloc[i, 0]}")  # Show the label
+
+plt.tight_layout(rect=[0, 0, 1, 0.96])  # Adjust layout to fit the title
+plt.show()
+
+# train test split
+
+X = df.iloc[:, 1:].values
+y = df.iloc[:, 0].values
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+X_train = X_train/255.0
+X_test = X_test/255.0
+
+class CustomDataset(Dataset):
+
+  def __init__(self, features, labels):
+
+    # Convert to PyTorch tensors
+    self.features = torch.tensor(features, dtype=torch.float32)
+    self.labels = torch.tensor(labels, dtype=torch.long)
+
+  def __len__(self):
+    return len(self.features)
+
+  def __getitem__(self, index):
+    return self.features[index], self.labels[index]
+
+train_dataset = CustomDataset(X_train, y_train)
+test_dataset = CustomDataset(X_test, y_test)
+train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True, pin_memory=True)
+test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False, pin_memory=True)
+
+len(train_loader)
+
+class MyNN(nn.Module):
+
+  def __init__(self, num_features):
+
+    super().__init__()
+    self.model = nn.Sequential(
+        nn.Linear(num_features, 128),
+        nn.ReLU(),
+        nn.Linear(128, 64),
+        nn.ReLU(),
+        nn.Linear(64, 10)
+
+    )
+
+  def forward(self, x):
+
+    return self.model(x)
+
+learning_rate = 0.1
+epochs = 100
+
+# instatiate the model
+model = MyNN(X_train.shape[1])
+model = model.to(device)  #run code upon gpu
+# loss function
+criterion = nn.CrossEntropyLoss()
+# optimizer
+optimizer = optim.SGD(model.parameters(), lr=learning_rate)
+
+# training loop
+
+for epoch in range(epochs):
+
+  total_epoch_loss = 0
+
+  for batch_features, batch_labels in train_loader:
+
+    # move data to gpu
+    batch_features, batch_labels = batch_features.to(device), batch_labels.to(device)
+
+    # forward pass
+    outputs = model(batch_features)
+
+    # calculate loss
+    loss = criterion(outputs, batch_labels)
+
+    # back pass
+    optimizer.zero_grad()
+    loss.backward()
+
+    # update grads
+    optimizer.step()
+
+    total_epoch_loss = total_epoch_loss + loss.item()
+
+  avg_loss = total_epoch_loss/len(train_loader)
+  print(f'Epoch: {epoch + 1} , Loss: {avg_loss}')
+
+model.eval()
+
+# evaluation code
+total = 0
+correct = 0
+
+with torch.no_grad():
+
+  for batch_features, batch_labels in test_loader:
+
+    # move data to gpu
+    batch_features, batch_labels = batch_features.to(device), batch_labels.to(device)
+
+    outputs = model(batch_features)
+
+    _, predicted = torch.max(outputs, 1)
+
+    total = total + batch_labels.shape[0]
+
+    correct = correct + (predicted == batch_labels).sum().item()
+
+print(correct/total)
+
+# evaluation code
+total = 0
+correct = 0
+
+with torch.no_grad():
+
+  for batch_features, batch_labels in train_loader:
+
+    # move data to gpu
+    batch_features, batch_labels = batch_features.to(device), batch_labels.to(device)
+
+    outputs = model(batch_features)
+
+    _, predicted = torch.max(outputs, 1)
+
+    total = total + batch_labels.shape[0]
+
+    correct = correct + (predicted == batch_labels).sum().item()
+
+print(correct/total)
+
+
+
+
+
+
+
+
+
